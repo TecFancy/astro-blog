@@ -2,9 +2,9 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://astro.20251009.xyz/",
+    url: "https://hi-ruofei.com/",
     title: "若飞 · Astro 试装",
-    description: "Astro + AstroPaper 的博客效果试验站。",
+    description: "记录与折腾：前端、工具与日常。",
     author: "若飞",
     profile: "https://www.hi-ruofei.com",
     ogImage: "default-og.jpg",
