@@ -2,7 +2,7 @@
 title: "Ubuntu 系统安装 Docker"
 pubDatetime: 2023-03-03T16:50:00+08:00
 modDatetime: 2024-08-15T16:39:49+08:00
-description: "本文整理了在 Ubuntu 系统上安装 Docker 的流程。"
+description: "- 系统版本：Ubuntu Server 22.04 LTS 64位"
 tags:
   - "Docker"
   - "docker"

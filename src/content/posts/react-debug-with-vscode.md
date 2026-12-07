@@ -2,7 +2,7 @@
 title: "VS Code 调试 React 应用"
 pubDatetime: 2023-08-25T23:17:00+08:00
 modDatetime: 2024-08-15T16:34:12+08:00
-description: "本文发布于微信公众号码上花甲，每天 9: 00 准时为你推送高质量前端开发相关文章！更有精品资源供你免费获取！欢迎关注。"
+description: "身为一名优秀的前端开发攻城狮，我们每天都会调试 React/Vue 代码。大家是怎么调试的呢？"
 tags:
   - "React"
   - "开发工具"
