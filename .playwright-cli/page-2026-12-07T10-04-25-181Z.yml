@@ -1,0 +1,81 @@
+- generic [active] [ref=e1]:
+  - link "跳到正文" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "蓝豆豆" [ref=e5] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=e9]:
+        - list [ref=e10]:
+          - listitem [ref=e11]:
+            - link "文章" [ref=e12] [cursor=pointer]:
+              - /url: /posts/
+          - listitem [ref=e13]:
+            - link "标签" [ref=e14] [cursor=pointer]:
+              - /url: /tags/
+          - listitem [ref=e15]:
+            - link "关于" [ref=e16] [cursor=pointer]:
+              - /url: /about/
+          - listitem [ref=e17]:
+            - link "归档" [ref=e18] [cursor=pointer]:
+              - /url: /archives/
+          - listitem [ref=e23]:
+            - link "搜索" [ref=e24] [cursor=pointer]:
+              - /url: /search/
+          - listitem [ref=e29]:
+            - button "light" [ref=e30] [cursor=pointer]
+  - main [ref=e34]:
+    - generic [ref=e35]:
+      - heading "蓝豆豆" [level=1] [ref=e36]
+      - link "RSS Feed" [ref=e37] [cursor=pointer]:
+        - /url: /rss.xml
+      - paragraph [ref=e42]: 我是蓝豆豆，一名前端开发。这里写 React、TypeScript 和工程化，也记录折腾工具、自托管服务和 NAS 时踩过的坑，以及验证过后真正管用的解法。
+      - generic [ref=e43]:
+        - generic [ref=e44]: "社交链接:"
+        - link "蓝豆豆 on Github" [ref=e46] [cursor=pointer]:
+          - /url: https://github.com/TecFancy
+    - generic [ref=e51]:
+      - heading "最近文章" [level=2] [ref=e52]
+      - list [ref=e53]:
+        - listitem [ref=e54]:
+          - link [ref=e55] [cursor=pointer]:
+            - /url: /posts/recommended-vpn/
+            - heading "推荐一款自用的梯子" [level=3] [ref=e56]
+          - generic [ref=e57]:
+            - generic [ref=e61]: "更新于:"
+            - time [ref=e62]: 2025年6月18日
+          - paragraph [ref=e63]: 有时候我们经常需要使用 Google 搜索资料，毕竟百度的搜索结果中有太多不相关的结果。但是 Google 搜索在大陆地区被墙了，找了好多梯子用都不太理想，最后发现了这个 Shadowsocks，效果很不错，推荐给大家。
+        - listitem [ref=e64]:
+          - link [ref=e65] [cursor=pointer]:
+            - /url: /posts/reverse-word/
+            - heading "反转字符串中的单词" [level=3] [ref=e66]
+          - generic [ref=e67]:
+            - generic [ref=e71]: "更新于:"
+            - time [ref=e72]: 2024年8月15日
+          - paragraph [ref=e73]: 给定一个字符串，你需要反转字符串中每个单词的字符顺序，同时仍保留空格和单词的初始顺序。
+        - listitem [ref=e74]:
+          - link [ref=e75] [cursor=pointer]:
+            - /url: /posts/install-extensions-in-vscode/
+            - heading "在 vscode 中离线安装扩展的方法" [level=3] [ref=e76]
+          - generic [ref=e77]:
+            - generic [ref=e81]: "更新于:"
+            - time [ref=e82]: 2024年8月15日
+          - paragraph [ref=e83]: 明明可以在线安装 vscode 扩展，为什么要使用离线的方式安装呢？在线安装它不香嘛～
+        - listitem [ref=e84]:
+          - link [ref=e85] [cursor=pointer]:
+            - /url: /posts/auto-deploy-hexo-blog-with-github-actions/
+            - heading "用 Github Actions 自动部署 Hexo 博客" [level=3] [ref=e86]
+          - generic [ref=e87]:
+            - generic [ref=e91]: "更新于:"
+            - time [ref=e92]: 2024年8月15日
+          - paragraph [ref=e93]: 在配置 Hexo 和写博客的过程中，每次发布博客都要提交变更、hexo clean 和 hexo depoly，步骤实在是太繁琐。有没有一种方式可以实现自动化地部署博客呢？答案是有的。当前市面上有关自动化部署的工具确实不少，像常用的 jin…
+    - link "全部文章" [ref=e95] [cursor=pointer]:
+      - /url: /posts/
+  - contentinfo [ref=e99]:
+    - generic [ref=e100]:
+      - link "蓝豆豆 on Github" [ref=e102] [cursor=pointer]:
+        - /url: https://github.com/TecFancy
+      - generic [ref=e107]:
+        - generic [ref=e108]: 版权所有 © 2026
+        - generic [ref=e109]: ·
+        - generic [ref=e110]: 保留所有权利。

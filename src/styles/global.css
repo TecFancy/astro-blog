@@ -12,6 +12,21 @@
   font-display: swap;
 }
 
+/* 标题用 Medium：霞鹜文楷没有 Bold，避免浏览器合成粗体或被系统字体接管 */
+@font-face {
+  font-family: "LXGW WenKai Screen";
+  src: url("/fonts/lxgw-subset-medium.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 霞鹜文楷没有 Bold；标题统一用 Regular，靠字号而不是字重区分。
+   Medium 只留给正文里的加粗，避免浏览器合成粗体或回退系统字体。 */
+h1, h2, h3, h4 {
+  font-weight: 400 !important;
+}
+
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @layer base {
