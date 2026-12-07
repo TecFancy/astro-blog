@@ -53,12 +53,12 @@ const homePath = getRelativeLocaleUrl(locale, "");
       </a>
 
       <p>
-        这里是用 Astro + AstroPaper 搭的试验站，用来和 Typecho 版（
-        <a class="hover:text-accent underline decoration-dashed underline-offset-4" href="https://www.hi-ruofei.com/">www.hi-ruofei.com</a>
-        ）对照看静态博客的效果。内容从原来的 Hugo 仓库里搬了几篇过来。
+        这里是用 Astro + AstroPaper 搭的博客，2026-12 开始从 Typecho 迁过来。
+        旧文章还在 <a class="hover:text-accent underline decoration-dashed underline-offset-4" href="https://www.hi-ruofei.com/">www.hi-ruofei.com</a>，
+        新站目前先搬了 5 篇。
       </p>
       <p class="mt-2">
-        想比什么直接说：排版、加载速度、搜索、代码块，还是移动端。
+        发布方式是推 GitHub 仓库，Actions 构建后自动同步到这台服务器。
       </p>
       {
         socials.length > 0 && (

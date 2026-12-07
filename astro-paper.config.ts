@@ -3,7 +3,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://hi-ruofei.com/",
-    title: "若飞 · Astro 试装",
+    title: "若飞 · 记录与折腾",
     description: "记录与折腾：前端、工具与日常。",
     author: "若飞",
     profile: "https://www.hi-ruofei.com",
