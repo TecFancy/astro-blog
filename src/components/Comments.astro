@@ -1,0 +1,160 @@
+---
+interface Props {
+  pageKey: string;
+  pageTitle: string;
+}
+
+const { pageKey, pageTitle } = Astro.props;
+---
+
+<section
+  id="comments"
+  class="mt-12 border-t border-dashed pt-8"
+  aria-labelledby="comments-heading"
+  data-pagefind-ignore
+>
+  <h2 id="comments-heading" class="mb-3 text-2xl">评论</h2>
+
+  <p class="text-muted-foreground mb-5 text-sm">
+    评论审核后公开，请勿填写敏感信息。
+    <a class="text-accent underline" href="/privacy/">隐私说明</a>
+    ·
+    <a class="text-accent underline" href="/contact/">举报或申请删除</a>
+  </p>
+
+  <div
+    id="artalk-comments"
+    data-page-key={pageKey}
+    data-page-title={pageTitle}
+  >
+  </div>
+
+  <p id="artalk-fallback" class="text-muted-foreground mt-4 text-sm" hidden>
+    评论暂时无法加载，可以稍后刷新，或通过
+    <a class="text-accent underline" href="/contact/">联系页</a>反馈。
+  </p>
+
+  <noscript>
+    <p class="text-muted-foreground mt-4 text-sm">
+      评论需要启用 JavaScript；也可以直接通过
+      <a class="text-accent underline" href="/contact/">联系页</a>交流。
+    </p>
+  </noscript>
+</section>
+
+<script>
+  import "artalk/Artalk.css";
+
+  let instance: any = null;
+  let intersection: IntersectionObserver | null = null;
+  let themeObserver: MutationObserver | null = null;
+  let generation = 0;
+
+  const isDark = () =>
+    document.documentElement.getAttribute("data-theme") === "dark";
+
+  function cleanup() {
+    generation += 1;
+    intersection?.disconnect();
+    intersection = null;
+    themeObserver?.disconnect();
+    themeObserver = null;
+
+    try {
+      instance?.destroy();
+    } catch {
+      // 评论实例可能已经随着旧页面一起销毁
+    }
+    instance = null;
+
+    document.getElementById("artalk-comments")?.removeAttribute("data-mounted");
+  }
+
+  function mount() {
+    const el = document.getElementById("artalk-comments");
+    if (!el || el.dataset.mounted === "1") return;
+
+    el.dataset.mounted = "1";
+    const token = generation;
+
+    themeObserver = new MutationObserver(() => {
+      instance?.setDarkMode(isDark());
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    const start = async () => {
+      try {
+        const { default: Artalk } = await import("artalk");
+
+        if (token !== generation || !el.isConnected) return;
+
+        instance = Artalk.init({
+          el,
+          server: "https://comments.hi-ruofei.com",
+          site: "蓝豆豆",
+          pageKey: el.dataset.pageKey ?? location.pathname,
+          pageTitle: el.dataset.pageTitle ?? document.title,
+          locale: "zh-CN",
+
+          darkMode: isDark(),
+          flatMode: "auto",
+          nestMax: 2,
+          nestSort: "DATE_ASC",
+          listSort: true,
+          pagination: {
+            pageSize: 20,
+            readMore: true,
+            autoLoad: false,
+          },
+
+          emoticons: false,
+          imgUpload: false,
+          imgLazyLoad: "native",
+          pageVote: false,
+          vote: false,
+          uaBadge: false,
+          preferRemoteConf: false,
+          versionCheck: false,
+
+          // 不向 Gravatar 等第三方头像服务发送邮箱哈希
+          avatarURLBuilder: () => "/favicon.svg",
+
+          placeholder: "欢迎交流，评论审核后显示。",
+          noComment: "还没有评论，来聊两句？",
+        });
+
+        instance.setDarkMode(isDark());
+        document.getElementById("artalk-fallback")?.setAttribute("hidden", "");
+      } catch {
+        if (token === generation) {
+          document
+            .getElementById("artalk-fallback")
+            ?.removeAttribute("hidden");
+        }
+      }
+    };
+
+    if ("IntersectionObserver" in window) {
+      intersection = new IntersectionObserver(
+        entries => {
+          if (entries.some(entry => entry.isIntersecting)) {
+            intersection?.disconnect();
+            intersection = null;
+            void start();
+          }
+        },
+        { rootMargin: "300px 0px" }
+      );
+      intersection.observe(el);
+    } else {
+      void start();
+    }
+  }
+
+  document.addEventListener("astro:page-load", mount);
+  document.addEventListener("astro:before-swap", cleanup);
+  mount();
+</script>

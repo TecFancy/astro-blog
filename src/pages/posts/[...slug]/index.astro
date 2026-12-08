@@ -16,6 +16,7 @@ import BackToTopButton from "./_components/BackToTopButton.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import PostToc from "./_components/PostToc.astro";
 import PostEnd from "@/custom/PostEnd.astro";
+import Comments from "@/components/Comments.astro";
 import config from "@/config";
 
 export async function getStaticPaths() {
@@ -62,6 +63,10 @@ type Props = {
 
 const { post, prevPost, nextPost } = Astro.props;
 const locale = Astro.currentLocale ?? config.site.lang;
+const commentPageKey = `${getPostUrl(post.id, post.filePath, locale).replace(
+  /\/+$/,
+  ""
+)}/`;
 
 const {
   title,
@@ -178,6 +183,8 @@ const ogImage = ogImageUrl
     <hr class="my-8 border-dashed" />
 
     <AdjacentPostNav {prevPost} {nextPost} />
+
+    <Comments pageKey={commentPageKey} pageTitle={title} />
   </main>
   <Footer />
 </PostLayout>
