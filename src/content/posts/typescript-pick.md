@@ -3,6 +3,7 @@ title: "TypeScript Utility Types - Pick: TypeScript 实用类型 - Pick"
 pubDatetime: 2021-06-25T17:31:00+08:00
 modDatetime: 2024-08-15T16:44:39+08:00
 description: "// PickUser 类型相对于 User 类型少了 gender 属性"
+draft: true
 tags:
   - "TypeScript"
 ---

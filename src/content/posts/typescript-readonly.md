@@ -3,6 +3,7 @@ title: "TypeScript Utility Types - Readonly: TypeScript 实用类型 - Readonly"
 pubDatetime: 2021-06-21T16:26:00+08:00
 modDatetime: 2024-08-15T16:44:32+08:00
 description: "const readonlyUser: ReadonlyUser = {"
+draft: true
 tags:
   - "TypeScript"
 ---

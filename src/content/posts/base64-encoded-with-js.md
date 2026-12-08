@@ -1,7 +1,7 @@
 ---
 title: "JavaScript 实现 Base-64 编码解码"
 pubDatetime: 2021-01-04T13:58:00+08:00
-modDatetime: 2024-08-15T16:45:35+08:00
+modDatetime: 2026-12-08T12:00:00+08:00
 description: "目前绝大多数浏览器已原生支持 Base-64 的编码解码（最低支持到 IE10），详细的浏览器兼容性列表请参考这里。"
 tags:
   - "JavaScript"
@@ -140,6 +140,43 @@ atou("SSDimaEgVW5pY29kZSE="); // "I ♡ Unicode!"
 ```
 
 
+
+## 根据图片 URL 转 base64
+
+另一个常见需求是拿到图片地址后转成 base64 再提交给后端。浏览器里可以用 canvas 做：
+
+```javascript
+function url2base64(url, callback) {
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.src = `${url}?v=${Date.now()}`;
+
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = img.width;
+    canvas.height = img.height;
+    canvas.getContext("2d").drawImage(img, 0, 0);
+    callback(canvas.toDataURL("image/jpeg"));
+  };
+}
+```
+
+三个注意点：
+
+- 跨域图片必须由服务端返回允许跨域的响应头，并且设置 `crossOrigin`，否则 canvas 会被标记为「被污染」，`toDataURL()` 直接抛 `SecurityError`。
+- `toDataURL()` 会把图片重新编码一次，输出的是有损的 JPEG；需要无损就用 `image/png`，体积会大不少。
+- 图片越大，canvas 占用的内存越多，几 MB 的图在移动端容易卡，最好先压缩再转。
+
+## 几个容易忽略的点
+
+- `btoa()` 只能处理 Latin-1 范围内的字符，中文、emoji 会直接抛 `InvalidCharacterError`，所以才有上面 `utoa()` 那层 `encodeURIComponent`。
+- Base64 是编码，不是加密。它只是把二进制换成可打印字符，任何人都能解回来；要传敏感数据，该用的是加密而不是 Base64。
+- 图片转成 data URL 时会比原文件大约三分之一。小图标、头像可以这么嵌，大图还是走 URL 更合适。
+
+```javascript
+// 小图可以直接内联成 data URL
+const dataUrl = `data:image/png;base64,${base64}`;
+```
 
 ## 参考
 

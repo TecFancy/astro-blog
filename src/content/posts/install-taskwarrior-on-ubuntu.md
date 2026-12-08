@@ -1,13 +1,15 @@
 ---
 title: "在 Ubuntu 系统上编译安装 TaskWarrior"
 pubDatetime: 2023-03-20T15:34:00+08:00
-modDatetime: 2024-08-15T16:39:32+08:00
+modDatetime: 2026-12-08T12:00:00+08:00
 description: "- 安装 TaskWarrior 编译时依赖的第三方库：cmake、build-essential、libgnutls28-dev、libuuid。"
 tags:
   - "TaskWarrior"
 ---
 
-本文整理了在 Ubuntu 系统上编译安装 TaskWarrior 的方法。在编译安装前有以下前置条件：
+本文整理了在 Ubuntu 系统上编译安装 TaskWarrior 的方法。为什么不直接 `apt install`：发行版仓库里的版本通常会落后几个小版本，而 TaskWarrior 的同步协议和扩展对版本比较敏感，干脆从源码编一个干净的。
+
+在编译安装前有以下前置条件：
 
 
 
@@ -141,4 +143,17 @@ $ task --version
 
 2.6.2
 
+```
+
+## 两个容易踩的点
+
+- 依赖缺一个就会在 cmake 阶段失败：`libgnutls28-dev` 对应同步用的 TLS，`libuuid` 对应任务 ID，`build-essential` 提供编译器。报错通常只指向某个 `Find*.cmake`，不容易一眼看出是缺包。
+- `make install` 默认装到 `/usr/local`。如果 `task --version` 还是旧版本，先确认 `PATH` 里 `/usr/local/bin` 排在 `/usr/bin` 前面。
+
+## 升级
+
+这个版本的 TaskWarrior 把任务数据放在 `~/.task` 和 `~/.taskrc`，升级时重新拉源码、cmake、make、`sudo make install` 覆盖二进制即可，不需要迁移数据。稳妥起见，升级前先备份一份：
+
+```bash
+cp -a ~/.task ~/.task.bak
 ```

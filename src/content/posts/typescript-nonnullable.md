@@ -3,6 +3,7 @@ title: "TypeScript Utility Types - NonNullable: TypeScript 实用类型 - NonNul
 pubDatetime: 2021-07-04T14:30:00+08:00
 modDatetime: 2024-08-15T16:44:01+08:00
 description: "本篇介绍 TypeScript 实用类型中的 NonNullable 类型。NonNullable 会从传入的类型中将 null 和 undefined 排除，之后把剩下的成员构造成一个新类型。"
+draft: true
 tags:
   - "TypeScript"
 ---

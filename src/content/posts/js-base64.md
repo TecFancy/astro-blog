@@ -3,6 +3,7 @@ title: "JavaScript 根据 url 转换图像（base64）"
 pubDatetime: 2022-03-24T16:52:00+08:00
 modDatetime: 2022-08-31T17:17:10+08:00
 description: "有时，我们需要根据图片的地址将图片转化为 base64 形式的字符串，然后将转换后的 base64 提交到后台。下面代码演示了如何根据图片的 url 来将其转换成 base64。"
+draft: true
 tags:
   - "JavaScript"
 ---

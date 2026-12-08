@@ -3,6 +3,7 @@ title: "KMS 激活微软 Windows 操作系统"
 pubDatetime: 2024-08-03T00:42:00+08:00
 modDatetime: 2024-08-15T16:32:50+08:00
 description: "当我们安装新的 Windows 系统之后，第一步要先激活操作系统。在以前，大家都用小马等激活工具来激活，但是网络上下载的这些激活工具有很多风险："
+draft: true
 tags:
   - "KMS"
 ---

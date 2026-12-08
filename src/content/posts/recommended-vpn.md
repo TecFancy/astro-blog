@@ -3,6 +3,7 @@ title: "推荐一款自用的梯子"
 pubDatetime: 2021-11-11T15:12:00+08:00
 modDatetime: 2025-06-18T17:14:39+08:00
 description: "有时候我们经常需要使用 Google 搜索资料，毕竟百度的搜索结果中有太多不相关的结果。但是 Google 搜索在大陆地区被墙了，找了好多梯子用都不太理想，最后发现了这个 Shadowsocks，效果很不错，推荐给大家。"
+draft: true
 tags:
   - "好物推荐"
 ---

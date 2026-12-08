@@ -3,6 +3,7 @@ title: "TypeScript Utility Types - Extract: TypeScript 实用类型 - Extract"
 pubDatetime: 2021-07-04T10:41:00+08:00
 modDatetime: 2024-08-15T16:44:08+08:00
 description: "本篇介绍 TypeScript 实用类型中的 Extract 类型。看字面意思，Extract 是指取出、挑出的意思，Extract 会挑选出传入的两个联合类型中相同的成员，将这些相同的成员构造成一个新类型，构造的新类型有可能是联合类型，也…"
+draft: true
 tags:
   - "TypeScript"
 ---

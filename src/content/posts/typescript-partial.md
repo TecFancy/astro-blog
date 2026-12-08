@@ -3,6 +3,7 @@ title: "TypeScript Utility Types - Partial: TypeScript 实用类型 - Partial"
 pubDatetime: 2021-06-20T01:52:00+08:00
 modDatetime: 2024-08-15T16:44:50+08:00
 description: "const partialUser: PartialUser = {"
+draft: true
 tags:
   - "TypeScript"
 ---

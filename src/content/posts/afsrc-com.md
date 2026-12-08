@@ -3,6 +3,7 @@ title: "afsrc.com 域名培养计划"
 pubDatetime: 2022-10-20T15:11:00+08:00
 modDatetime: 2022-10-20T15:14:00+08:00
 description: ""
+draft: true
 tags:
   - "日记心事"
 ---

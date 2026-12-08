@@ -3,6 +3,7 @@ title: "TypeScript Utility Types - Exclude: TypeScript 实用类型 - Exclude"
 pubDatetime: 2021-06-26T15:17:00+08:00
 modDatetime: 2024-08-15T16:45:06+08:00
 description: "type Letter = 'a' | 'b' | 'c';"
+draft: true
 tags:
   - "TypeScript"
 ---

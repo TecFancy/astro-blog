@@ -3,6 +3,7 @@ title: "TypeScript Utility Types - Record: TypeScript 实用类型 - Record"
 pubDatetime: 2021-06-21T16:26:00+08:00
 modDatetime: 2024-08-15T16:44:23+08:00
 description: "最开始定义的 User 类型中 age 属性为 number 类型，为什么经过 Record 转换后 age 属性变为 string 类型了呢？下面根据 Record 的类型定义来分析一下："
+draft: true
 tags:
   - "TypeScript"
 ---

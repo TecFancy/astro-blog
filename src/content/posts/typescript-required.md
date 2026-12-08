@@ -3,6 +3,7 @@ title: "TypeScript Utility Types - Required: TypeScript 实用类型 - Required"
 pubDatetime: 2021-06-20T16:34:00+08:00
 modDatetime: 2024-08-15T16:44:15+08:00
 description: "const requiredUser: RequiredUser = {"
+draft: true
 tags:
   - "TypeScript"
 ---

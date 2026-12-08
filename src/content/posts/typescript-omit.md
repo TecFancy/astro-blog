@@ -3,6 +3,7 @@ title: "TypeScript Utility Types - Omit: TypeScript 实用类型 - Omit"
 pubDatetime: 2021-06-29T10:44:00+08:00
 modDatetime: 2024-08-15T16:44:58+08:00
 description: "本篇介绍 TypeScript 实用类型中的 Omit 类型。Omit 从类型中选取所有属性，然后通过删除指定键来构造类型。以下面的 User 类型为例："
+draft: true
 tags:
   - "TypeScript"
 ---
