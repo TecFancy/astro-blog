@@ -618,4 +618,40 @@ const { pageKey, pageTitle } = Astro.props;
     transition: none !important;
   }
 }
+
+/* 列表在前、表单在后，减少首屏的“表单墙” */
+#artalk-comments .atk-comments {
+  display: flex;
+  flex-direction: column;
+}
+
+#artalk-comments .atk-list {
+  order: 1;
+}
+
+#artalk-comments .atk-main-editor {
+  order: 2;
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--c-line);
+}
+
+/* 没有评论时不再重复“0 条评论” */
+#artalk-comments .atk-list:has(.atk-list-no-comment) .atk-list-header {
+  display: none;
+}
+
+#artalk-comments .atk-list-no-comment {
+  min-height: 0;
+  padding: 0 0 0.5rem;
+}
+
+/* 输入区再收一点高度，底部不放大段留白 */
+#artalk-comments .atk-main-editor .atk-textarea {
+  min-height: 6rem;
+}
+
+#artalk-comments .atk-list-footer {
+  display: none;
+}
 </style>
