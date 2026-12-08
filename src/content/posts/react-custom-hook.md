@@ -195,7 +195,3 @@ function MyComponent1(): JSX.Element {
 
 
 在创建和使用自定义 Hook 时，我们应该根据具体的业务或开发场景来选择合适的 Hook，灵活掌握自定义 Hook 的创建和使用能极大提高我们的开发效率，对提高代码可复用性和可维护性同样有很大的帮助。
-
-
-
-![关注领福利](/usr/themes/handsome/assets/img/wechat.png)

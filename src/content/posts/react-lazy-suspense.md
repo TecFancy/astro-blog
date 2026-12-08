@@ -377,8 +377,4 @@ function use(promise) {
 
 
 
-相信通过上面的示例你应该了解了 React.lazy() 和 Suspense，熟练掌握它们是 React 开发中进阶中高级所必须得。如果对你有所启发，记得点个关注哦~
-
-
-
-![关注领福利](/usr/themes/handsome/assets/img/wechat.png)
+相信通过上面的示例你应该了解了 React.lazy() 和 Suspense，熟练掌握它们是 React 开发中进阶中高级所必须的。如果对你有帮助，欢迎到[联系页](/contact/)聊聊。
