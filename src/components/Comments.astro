@@ -29,7 +29,12 @@ const { pageKey, pageTitle } = Astro.props;
   >
   </div>
 
-  <p id="artalk-fallback" class="text-muted-foreground mt-4 text-sm" hidden>
+  <p
+    id="artalk-fallback"
+    class="text-muted-foreground mt-4 text-sm"
+    role="status"
+    hidden
+  >
     评论暂时无法加载，可以稍后刷新，或通过
     <a class="text-accent underline" href="/contact/">联系页</a>反馈。
   </p>
@@ -158,3 +163,19 @@ const { pageKey, pageTitle } = Astro.props;
   document.addEventListener("astro:before-swap", cleanup);
   mount();
 </script>
+
+<style>
+  @media (max-width: 640px) {
+    :global(#comments .atk-main-editor .atk-header) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    :global(#comments .atk-main-editor .atk-header .atk-name),
+    :global(#comments .atk-main-editor .atk-header .atk-email),
+    :global(#comments .atk-main-editor .atk-header .atk-link) {
+      width: 100%;
+    }
+  }
+</style>
