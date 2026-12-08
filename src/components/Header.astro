@@ -51,14 +51,15 @@ const isActive = (path: string) => {
   >
     <a
       href={getRelativeLocaleUrl(locale, "")}
-      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
-      aria-label={site.title}
+      class="absolute flex items-center gap-2 py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+      aria-label="蓝豆豆啊"
     >
       <span
         class="inline-flex size-7 shrink-0 items-center justify-center [&>svg]:size-7"
         aria-hidden="true"
         set:html={logo}
       />
+      <span>蓝豆豆啊</span>
     </a>
     <nav
       id="nav-menu"
