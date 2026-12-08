@@ -654,4 +654,10 @@ const { pageKey, pageTitle } = Astro.props;
 #artalk-comments .atk-list-footer {
   display: none;
 }
+
+/* 空列表不要保留 Artalk 默认的 150px 高度，避免表单前一大段空白 */
+#artalk-comments .atk-list:has(.atk-list-no-comment) .atk-list-body {
+  min-height: 0;
+  height: auto;
+}
 </style>
