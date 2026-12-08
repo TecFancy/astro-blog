@@ -620,16 +620,16 @@ const { pageKey, pageTitle } = Astro.props;
 }
 
 /* 列表在前、表单在后，减少首屏的“表单墙” */
-#artalk-comments .atk-comments {
+#artalk-comments {
   display: flex;
   flex-direction: column;
 }
 
-#artalk-comments .atk-list {
+#artalk-comments > .atk-list {
   order: 1;
 }
 
-#artalk-comments .atk-main-editor {
+#artalk-comments > .atk-main-editor {
   order: 2;
   margin: 1.5rem 0 0;
   padding-top: 1.25rem;
