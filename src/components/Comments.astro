@@ -53,6 +53,7 @@ const { pageKey, pageTitle } = Astro.props;
   let instance: any = null;
   let intersection: IntersectionObserver | null = null;
   let themeObserver: MutationObserver | null = null;
+  let imageObserver: MutationObserver | null = null;
   let generation = 0;
 
   const isDark = () =>
@@ -64,6 +65,8 @@ const { pageKey, pageTitle } = Astro.props;
     intersection = null;
     themeObserver?.disconnect();
     themeObserver = null;
+    imageObserver?.disconnect();
+    imageObserver = null;
 
     try {
       instance?.destroy();
@@ -132,6 +135,17 @@ const { pageKey, pageTitle } = Astro.props;
         });
 
         instance.setDarkMode(isDark());
+
+        const hardenImages = () => {
+          el.querySelectorAll("img").forEach(img => {
+            img.referrerPolicy = "no-referrer";
+            img.loading = "lazy";
+          });
+        };
+        hardenImages();
+        imageObserver = new MutationObserver(hardenImages);
+        imageObserver.observe(el, { childList: true, subtree: true });
+
         document.getElementById("artalk-fallback")?.setAttribute("hidden", "");
       } catch {
         if (token === generation) {
