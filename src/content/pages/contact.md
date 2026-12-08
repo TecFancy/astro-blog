@@ -7,7 +7,12 @@ description: "通过邮箱、GitHub 或 RSS 找到蓝豆豆。"
 
 ## 邮箱
 
-[rf.wangchn@foxmail.com](mailto:rf.wangchn@foxmail.com)
+<div>
+  <a href="mailto:rf.wangchn@foxmail.com" data-obfuscation>
+    <span>rf.wangchn@foxmail.com</span>
+  </a>
+  <noscript>请启用 JavaScript 查看邮箱；也可以直接通过 GitHub 联系。</noscript>
+</div>
 
 通常几天内回复。如果是文章里的问题，附上链接或标题会更快。
 
