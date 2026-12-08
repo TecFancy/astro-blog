@@ -6,6 +6,8 @@ export interface UIStrings {
     about: string;
     archives: string;
     search: string;
+    privacy: string;
+    contact: string;
   };
   post: {
     publishedAt: string;
@@ -36,6 +38,8 @@ export interface UIStrings {
   footer: {
     copyright: string;
     allRightsReserved: string;
+    privacy: string;
+    contact: string;
   };
   pages: {
     tagTitle: string;

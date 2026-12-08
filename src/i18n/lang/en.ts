@@ -8,6 +8,8 @@ export default {
     about: "About",
     archives: "Archives",
     search: "Search",
+    privacy: "Privacy",
+    contact: "Contact",
   },
   post: {
     publishedAt: "Published at",
@@ -37,6 +39,8 @@ export default {
   footer: {
     copyright: "Copyright",
     allRightsReserved: "All rights reserved.",
+    privacy: "Privacy",
+    contact: "Contact",
   },
   pages: {
     tagTitle: "Tag",

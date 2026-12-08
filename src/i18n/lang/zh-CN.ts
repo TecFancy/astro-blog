@@ -8,6 +8,8 @@ export default {
     about: "关于",
     archives: "归档",
     search: "搜索",
+    privacy: "隐私",
+    contact: "联系",
   },
   post: {
     publishedAt: "发布于",
@@ -37,6 +39,8 @@ export default {
   footer: {
     copyright: "版权所有",
     allRightsReserved: "保留所有权利。",
+    privacy: "隐私政策",
+    contact: "联系",
   },
   pages: {
     tagTitle: "标签",
